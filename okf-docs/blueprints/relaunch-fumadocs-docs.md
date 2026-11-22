@@ -14,7 +14,8 @@ tags:
 - mori
 status: stable
 generated:
-  by: seihou-okf-extension/0.16.0.0
+  by: seihou-okf-extension/0.16.0.2
+seihouMigrationEdges: []
 version: 0.1.4
 ---
 
@@ -23,6 +24,26 @@ version: 0.1.4
 Relaunch a legacy Fumadocs documentation site: rehearsed platform upgrade, writing skills, Mori registration, SVG diagrams, a source pin and release gates, then a measured restart-or-refresh assessment with a proposed page list
 
 **Version:** 0.1.4
+
+## When to use
+
+Use this blueprint when you want an agent to carry out the task under Agent prompt.
+
+## How to use
+
+Run from the target project directory with an authenticated Seihou agent provider. Supply the declared variables and prompt answers. Review Base modules, Reference files and Tools before starting.
+
+If the artifact is not installed, set `REGISTRY_GIT_URL` to the Git URL of its publishing registry and run:
+
+```bash
+seihou install "$REGISTRY_GIT_URL" --module relaunch-fumadocs-docs
+```
+
+```bash
+seihou agent run relaunch-fumadocs-docs
+```
+
+Seihou applies the declared base modules, prepares the reference files and starts an agent session with the rendered task and tool permissions.
 
 ## Declaration metadata
 

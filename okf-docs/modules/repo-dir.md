@@ -12,7 +12,8 @@ tags:
 - context
 status: stable
 generated:
-  by: seihou-okf-extension/0.16.0.0
+  by: seihou-okf-extension/0.16.0.2
+seihouMigrationEdges: []
 version: 0.2.0
 ---
 
@@ -21,6 +22,27 @@ version: 0.2.0
 Create <repo.parentDir>/<repo.name> and bootstrap it by running git-init inside it with a matching GitHub repo; the GitHub user or organization comes from git.githubOwner, so per-context config picks the owner
 
 **Version:** 0.2.0
+
+## When to use
+
+Use this module to generate or manage the files listed under Generation steps.
+
+## How to use
+
+Run from the project directory. Supply the required Variables through Seihou configuration, its prompts or `--var KEY=VALUE`.
+
+If the artifact is not installed, set `REGISTRY_GIT_URL` to the Git URL of its publishing registry and run:
+
+```bash
+seihou install "$REGISTRY_GIT_URL" --module repo-dir
+```
+
+```bash
+seihou run repo-dir --dry-run
+seihou run repo-dir
+```
+
+Review the planned files and commands in the preview. Applying the plan writes the files, runs the declared commands and records the application in the project manifest.
 
 ## Declaration metadata
 

@@ -21,7 +21,8 @@ tags:
 - devshell
 status: stable
 generated:
-  by: seihou-okf-extension/0.16.0.0
+  by: seihou-okf-extension/0.16.0.2
+seihouMigrationEdges: []
 version: 0.2.0
 ---
 
@@ -30,6 +31,26 @@ version: 0.2.0
 Agent-driven, in-place remediation of a repo that already consumes the nix-haskell-flake seihou module: upgrades the module to its latest version (seihou migrate + seihou run --force) and relocates every local edit made directly to a seihou-managed file into its unmanaged, upgrade-safe home — extra dev-shell tools in nix/haskell.nix move to flake.module.nix via haskellProject.extraDevPackages, custom .envrc exports move to .envrc.local, and extra process-compose processes move to process-compose.override.yaml — git-tracking the files Nix needs to see and proving dev-shell parity with nix print-dev-env; reviews and verifies but never commits
 
 **Version:** 0.2.0
+
+## When to use
+
+Use this blueprint when you want an agent to carry out the task under Agent prompt.
+
+## How to use
+
+Run from the target project directory with an authenticated Seihou agent provider. Supply the declared variables and prompt answers. Review Base modules, Reference files and Tools before starting.
+
+If the artifact is not installed, set `REGISTRY_GIT_URL` to the Git URL of its publishing registry and run:
+
+```bash
+seihou install "$REGISTRY_GIT_URL" --module fix-nix-haskell-flake-customizations
+```
+
+```bash
+seihou agent run fix-nix-haskell-flake-customizations
+```
+
+Seihou applies the declared base modules, prepares the reference files and starts an agent session with the rendered task and tool permissions.
 
 ## Declaration metadata
 

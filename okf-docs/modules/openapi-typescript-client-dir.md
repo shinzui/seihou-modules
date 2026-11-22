@@ -13,7 +13,8 @@ tags:
 - bootstrap
 status: stable
 generated:
-  by: seihou-okf-extension/0.16.0.0
+  by: seihou-okf-extension/0.16.0.2
+seihouMigrationEdges: []
 version: 0.1.1
 ---
 
@@ -22,6 +23,27 @@ version: 0.1.1
 Create a new client directory and compose openapi-typescript-client with git-init inside it, including GitHub creation under a configurable owner
 
 **Version:** 0.1.1
+
+## When to use
+
+Use this module to generate or manage the files listed under Generation steps.
+
+## How to use
+
+Run from the project directory. Supply the required Variables through Seihou configuration, its prompts or `--var KEY=VALUE`.
+
+If the artifact is not installed, set `REGISTRY_GIT_URL` to the Git URL of its publishing registry and run:
+
+```bash
+seihou install "$REGISTRY_GIT_URL" --module openapi-typescript-client-dir
+```
+
+```bash
+seihou run openapi-typescript-client-dir --dry-run
+seihou run openapi-typescript-client-dir
+```
+
+Review the planned files and commands in the preview. Applying the plan writes the files, runs the declared commands and records the application in the project manifest.
 
 ## Declaration metadata
 

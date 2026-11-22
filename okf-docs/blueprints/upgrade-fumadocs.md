@@ -13,7 +13,17 @@ tags:
 - migration
 status: stable
 generated:
-  by: seihou-okf-extension/0.16.0.0
+  by: seihou-okf-extension/0.16.0.2
+seihouMigrationEdges:
+- anchor: migration-0_2e_1_2e_2-0_2e_2_2e_1
+  from: 0.1.2
+  to: 0.2.1
+- anchor: migration-0_2e_2_2e_1-0_2e_3_2e_0
+  from: 0.2.1
+  to: 0.3.0
+- anchor: migration-0_2e_3_2e_0-0_2e_6_2e_0
+  from: 0.3.0
+  to: 0.6.0
 version: 0.3.0
 ---
 
@@ -22,6 +32,26 @@ version: 0.3.0
 Upgrade existing Fumadocs sites to the shared Bun flake-parts modules while preserving custom content, package-manager workflows, fonts, CI gates, and Seihou ownership
 
 **Version:** 0.3.0
+
+## When to use
+
+Use this blueprint when you want an agent to carry out the task under Agent prompt.
+
+## How to use
+
+Run from the target project directory with an authenticated Seihou agent provider. Supply the declared variables and prompt answers. Review Base modules, Reference files and Tools before starting.
+
+If the artifact is not installed, set `REGISTRY_GIT_URL` to the Git URL of its publishing registry and run:
+
+```bash
+seihou install "$REGISTRY_GIT_URL" --module upgrade-fumadocs
+```
+
+```bash
+seihou agent run upgrade-fumadocs
+```
+
+Seihou applies the declared base modules, prepares the reference files and starts an agent session with the rendered task and tool permissions.
 
 ## Declaration metadata
 
@@ -149,7 +179,15 @@ Blueprint runs also pre-approve Seihou setup tools.
 
 ## Migrations
 
+<a id="migration-0_2e_1_2e_2-0_2e_2_2e_1"></a>
+
 ### 0.1.2 → 0.2.1
+
+Run in the project using the library at `0.1.2`, with the blueprint installed and an authenticated agent provider. Seihou gives the agent the instructions below for the move to `0.2.1`.
+
+```bash
+seihou agent migrate upgrade-fumadocs --from 0.1.2 --to 0.2.1
+```
 
 # Fumadocs module 0.1.2 to 0.2.1
 
@@ -164,7 +202,15 @@ Use the Nix-provided TypeScript 7 compiler rather than a second local compiler.
 Fix necessary source compatibility issues without rewriting documentation or
 removing project-specific checks. Record this edge only after validation succeeds.
 
+<a id="migration-0_2e_2_2e_1-0_2e_3_2e_0"></a>
+
 ### 0.2.1 → 0.3.0
+
+Run in the project using the library at `0.2.1`, with the blueprint installed and an authenticated agent provider. Seihou gives the agent the instructions below for the move to `0.3.0`.
+
+```bash
+seihou agent migrate upgrade-fumadocs --from 0.2.1 --to 0.3.0
+```
 
 # Fumadocs module 0.2.1 to 0.3.0
 
@@ -191,7 +237,15 @@ an OpenAPI document and asks for API pages, set docs.openapi-spec to it, and pic
 a docs.openapi-base-dir no authored content uses. Record this edge only after
 validation succeeds.
 
+<a id="migration-0_2e_3_2e_0-0_2e_6_2e_0"></a>
+
 ### 0.3.0 → 0.6.0
+
+Run in the project using the library at `0.3.0`, with the blueprint installed and an authenticated agent provider. Seihou gives the agent the instructions below for the move to `0.6.0`.
+
+```bash
+seihou agent migrate upgrade-fumadocs --from 0.3.0 --to 0.6.0
+```
 
 # Fumadocs module 0.3.0 to 0.6.0
 

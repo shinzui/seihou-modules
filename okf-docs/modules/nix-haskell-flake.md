@@ -14,7 +14,14 @@ tags:
 - devshell
 status: stable
 generated:
-  by: seihou-okf-extension/0.16.0.1
+  by: seihou-okf-extension/0.16.0.2
+seihouMigrationEdges:
+- anchor: migration-0_2e_10_2e_0-0_2e_11_2e_0
+  from: 0.10.0
+  to: 0.11.0
+- anchor: migration-0_2e_34_2e_0-0_2e_35_2e_0
+  from: 0.34.0
+  to: 0.35.0
 version: 0.40.1
 ---
 
@@ -23,6 +30,27 @@ version: 0.40.1
 Nix flake for Haskell projects consuming the haskell-nix-dev base flake (prebuilt GHC/HLS/cabal), with an exact canonical lock across feature toggles, an optional managed package-module import for composed scaffolds, an unmanaged user extension point, pinned nix2container service image support, an optional module-pinned okf CLI, local services, treefmt, and pre-commit hooks
 
 **Version:** 0.40.1
+
+## When to use
+
+Use this module to generate or manage the files listed under Generation steps.
+
+## How to use
+
+Run from the project directory. Supply the required Variables through Seihou configuration, its prompts or `--var KEY=VALUE`.
+
+If the artifact is not installed, set `REGISTRY_GIT_URL` to the Git URL of its publishing registry and run:
+
+```bash
+seihou install "$REGISTRY_GIT_URL" --module nix-haskell-flake
+```
+
+```bash
+seihou run nix-haskell-flake --dry-run
+seihou run nix-haskell-flake
+```
+
+Review the planned files and commands in the preview. Applying the plan writes the files, runs the declared commands and records the application in the project manifest.
 
 ## Declaration metadata
 
@@ -103,11 +131,27 @@ This module has no dependencies.
 
 ## Migrations
 
+<a id="migration-0_2e_10_2e_0-0_2e_11_2e_0"></a>
+
 ### 0.10.0 → 0.11.0
+
+From a project with `nix-haskell-flake` applied at `0.10.0`, preview the migration to `0.11.0`. Remove `--dry-run` to apply the operations below and advance the recorded version.
+
+```bash
+seihou migrate nix-haskell-flake --to 0.11.0 --dry-run
+```
 
 - delete `treefmt.nix`
 
 
+<a id="migration-0_2e_34_2e_0-0_2e_35_2e_0"></a>
+
 ### 0.34.0 → 0.35.0
+
+From a project with `nix-haskell-flake` applied at `0.34.0`, preview the migration to `0.35.0`. Remove `--dry-run` to apply the operations below and advance the recorded version.
+
+```bash
+seihou migrate nix-haskell-flake --to 0.35.0 --dry-run
+```
 
 - remove exact line `.envrc` from `.gitignore`; removes every matching logical line, excluding its LF/CRLF terminator from comparison; preserves nonmatching bytes. Missing files or matches are no-ops.

@@ -11,7 +11,14 @@ tags:
 - migration
 status: stable
 generated:
-  by: seihou-okf-extension/0.16.0.0
+  by: seihou-okf-extension/0.16.0.2
+seihouMigrationEdges:
+- anchor: migration-0_2e_30_2e_0-0_2e_31_2e_0
+  from: 0.30.0
+  to: 0.31.0
+- anchor: migration-0_2e_31_2e_0-0_2e_32_2e_0
+  from: 0.31.0
+  to: 0.32.0
 version: 0.1.0
 ---
 
@@ -20,6 +27,26 @@ version: 0.1.0
 Preserved Haskell runtime adoption and ordered upgrades with independent native acceptance
 
 **Version:** 0.1.0
+
+## When to use
+
+Use this blueprint when you want an agent to carry out the task under Agent prompt.
+
+## How to use
+
+Run from the target project directory with an authenticated Seihou agent provider. Supply the declared variables and prompt answers. Review Base modules, Reference files and Tools before starting.
+
+If the artifact is not installed, set `REGISTRY_GIT_URL` to the Git URL of its publishing registry and run:
+
+```bash
+seihou install "$REGISTRY_GIT_URL" --module upgrade-haskell-runtime
+```
+
+```bash
+seihou agent run upgrade-haskell-runtime
+```
+
+Seihou applies the declared base modules, prepares the reference files and starts an agent session with the rendered task and tool permissions.
 
 ## Declaration metadata
 
@@ -72,10 +99,26 @@ Blueprint runs also pre-approve Seihou setup tools.
 
 ## Migrations
 
+<a id="migration-0_2e_30_2e_0-0_2e_31_2e_0"></a>
+
 ### 0.30.0 → 0.31.0
+
+Run in the project using the library at `0.30.0`, with the blueprint installed and an authenticated agent provider. Seihou gives the agent the instructions below for the move to `0.31.0`.
+
+```bash
+seihou agent migrate upgrade-haskell-runtime --from 0.30.0 --to 0.31.0
+```
 
 This prerequisite crosses the actual published nix-haskell-flake 0.30.0 (3a6eebdd0c6a5b594a665dbb5e08f47f69053449) to 0.31.0 (cc1b70c70eddeec5155c1a5a723b63a4cfaba6d6). The released difference updates the generated cohort channel pin; it does not introduce the runtime module interface. Use the main adoption prompt's before-inventory, preservation and genuine ownership procedure. The saved original version must be 0.30.0; do not infer it from the already updated target. Review the pinned channel change and preserve explicit retained/source/flag policy. If a dependency change is required, report it separately. Retain the ordered edge before 0.31.0-to-0.32.0; do not treat this attendance receipt as final target acceptance. Never fabricate intermediate files, baseline hashes or a source version for legacy projects.
 
+<a id="migration-0_2e_31_2e_0-0_2e_32_2e_0"></a>
+
 ### 0.31.0 → 0.32.0
+
+Run in the project using the library at `0.31.0`, with the blueprint installed and an authenticated agent provider. Seihou gives the agent the instructions below for the move to `0.32.0`.
+
+```bash
+seihou agent migrate upgrade-haskell-runtime --from 0.31.0 --to 0.32.0
+```
 
 This edge crosses the published nix-haskell-flake 0.31.0 origin cc1b70c70eddeec5155c1a5a723b63a4cfaba6d6 to the target-versions.json candidate 0.32.0. Follow the main adoption prompt in full, including preserved custom inputs/cache policy/source and genuine Seihou three-way ownership. New runtime options are opt-in: keep bare projects bare, and adapt an existing explicitly qualified retained selection to haskellProject.runtime with declared ownPackages/applicationOverlays. Production and primary shell consume the checked applicationScope. Preserve SDK/production policy, native headers/tools, HLS, hooks and unmanaged extension. Update composed haskell-cli-app to 0.3.1 if present. Run the independent checker with --native against the inventory captured before the update, then all applicable consumer validation and normal repeat update. Receipt presence cannot substitute for accepted=true. If retry skips this attended edge, independently rerun the checker and repair only inventoried migration paths.

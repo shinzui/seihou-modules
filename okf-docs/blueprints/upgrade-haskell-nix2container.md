@@ -12,7 +12,11 @@ tags:
 - migration
 status: stable
 generated:
-  by: seihou-okf-extension/0.16.0.0
+  by: seihou-okf-extension/0.16.0.2
+seihouMigrationEdges:
+- anchor: migration-0_2e_36_2e_0-0_2e_37_2e_0
+  from: 0.36.0
+  to: 0.37.0
 version: 0.1.0
 ---
 
@@ -21,6 +25,26 @@ version: 0.1.0
 Migrate Haskell service images to pinned nix2container with preserved image configuration, root files, custom inputs and explicit copy/export workflows
 
 **Version:** 0.1.0
+
+## When to use
+
+Use this blueprint when you want an agent to carry out the task under Agent prompt.
+
+## How to use
+
+Run from the target project directory with an authenticated Seihou agent provider. Supply the declared variables and prompt answers. Review Base modules, Reference files and Tools before starting.
+
+If the artifact is not installed, set `REGISTRY_GIT_URL` to the Git URL of its publishing registry and run:
+
+```bash
+seihou install "$REGISTRY_GIT_URL" --module upgrade-haskell-nix2container
+```
+
+```bash
+seihou agent run upgrade-haskell-nix2container
+```
+
+Seihou applies the declared base modules, prepares the reference files and starts an agent session with the rendered task and tool permissions.
 
 ## Declaration metadata
 
@@ -195,7 +219,15 @@ Blueprint runs also pre-approve Seihou setup tools.
 
 ## Migrations
 
+<a id="migration-0_2e_36_2e_0-0_2e_37_2e_0"></a>
+
 ### 0.36.0 → 0.37.0
+
+Run in the project using the library at `0.36.0`, with the blueprint installed and an authenticated agent provider. Seihou gives the agent the instructions below for the move to `0.37.0`.
+
+```bash
+seihou agent migrate upgrade-haskell-nix2container --from 0.36.0 --to 0.37.0
+```
 
 This edge upgrades the recorded nix-haskell-flake 0.36.0 application to 0.37.0.
 Follow the main blueprint prompt, including inventory captured before updating,

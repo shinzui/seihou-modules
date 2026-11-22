@@ -11,7 +11,11 @@ tags:
 - environment
 status: stable
 generated:
-  by: seihou-okf-extension/0.16.0.0
+  by: seihou-okf-extension/0.16.0.2
+seihouMigrationEdges:
+- anchor: migration-0_2e_1_2e_1-0_2e_2_2e_0
+  from: 0.1.1
+  to: 0.2.0
 version: 0.2.0
 ---
 
@@ -20,6 +24,27 @@ version: 0.2.0
 Checkout-local GCP project and Kubernetes context through direnv, with a private kubeconfig and a configurable env filename defaulting to .envrc.local
 
 **Version:** 0.2.0
+
+## When to use
+
+Use this module to generate or manage the files listed under Generation steps.
+
+## How to use
+
+Run from the project directory. Supply the required Variables through Seihou configuration, its prompts or `--var KEY=VALUE`.
+
+If the artifact is not installed, set `REGISTRY_GIT_URL` to the Git URL of its publishing registry and run:
+
+```bash
+seihou install "$REGISTRY_GIT_URL" --module gcp-kube-env
+```
+
+```bash
+seihou run gcp-kube-env --dry-run
+seihou run gcp-kube-env
+```
+
+Review the planned files and commands in the preview. Applying the plan writes the files, runs the declared commands and records the application in the project manifest.
 
 ## Declaration metadata
 
@@ -56,6 +81,14 @@ No exports declared.
 
 ## Migrations
 
+<a id="migration-0_2e_1_2e_1-0_2e_2_2e_0"></a>
+
 ### 0.1.1 → 0.2.0
+
+From a project with `gcp-kube-env` applied at `0.1.1`, preview the migration to `0.2.0`. Remove `--dry-run` to apply the operations below and advance the recorded version.
+
+```bash
+seihou migrate gcp-kube-env --to 0.2.0 --dry-run
+```
 
 - move `.seihou/gcp-kube-env.conf` → `.seihou/gcp-kube-env/settings.conf`

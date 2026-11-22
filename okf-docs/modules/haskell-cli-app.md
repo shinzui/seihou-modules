@@ -11,15 +11,37 @@ tags:
 - ghc2024
 status: stable
 generated:
-  by: seihou-okf-extension/0.16.0.0
-version: 0.5.0
+  by: seihou-okf-extension/0.16.0.2
+seihouMigrationEdges: []
+version: 0.6.0
 ---
 
 # haskell-cli-app
 
 Tested two-package Haskell CLI with project-owned source/Cabal/changelog starters (Seihou 0.11.0.0+), current GHC shells and managed Nix package/check outputs
 
-**Version:** 0.5.0
+**Version:** 0.6.0
+
+## When to use
+
+Use this module to generate or manage the files listed under Generation steps.
+
+## How to use
+
+Run from the project directory. Supply the required Variables through Seihou configuration, its prompts or `--var KEY=VALUE`.
+
+If the artifact is not installed, set `REGISTRY_GIT_URL` to the Git URL of its publishing registry and run:
+
+```bash
+seihou install "$REGISTRY_GIT_URL" --module haskell-cli-app
+```
+
+```bash
+seihou run haskell-cli-app --dry-run
+seihou run haskell-cli-app
+```
+
+Review the planned files and commands in the preview. Applying the plan writes the files, runs the declared commands and records the application in the project manifest.
 
 ## Declaration metadata
 
@@ -40,7 +62,7 @@ Tested two-package Haskell CLI with project-owned source/Cabal/changelog starter
 - `project.maintainer` — text, required, default `nadeem@gmail.com`. Maintainer email written into .cabal files
 - `project.copyright-year` — text, required, default `2026`, matching `[0-9]{4}`. Copyright year written into LICENSE
 - `project.tests` — boolean, required, default `true`. Whether to generate the tasty suite that tests core behavior and pure CLI parsing
-- `project.managed-package-module` — boolean, required, default `true`. Whether this module generates the managed nix/haskell-cli-app.nix flake-parts package module. Set false when you supply package/build wiring yourself in the unmanaged flake.module.nix; nix-haskell-flake only imports nix/haskell-cli-app.nix when nix.package-module is set, so disabling generation here is safe for that setup.
+- `project.managed-package-module` — boolean, required, default `true`. Whether the managed nix/haskell-cli-app.nix flake-parts module defines the workspace packages, packages.default and the test check. Set false when you supply package/build wiring yourself in the unmanaged flake.module.nix; the file is then generated as an empty flake-parts module, because the nix.package-module binding makes nix-haskell-flake import it unconditionally.
 
 ## Exports
 
@@ -70,6 +92,7 @@ Tested two-package Haskell CLI with project-owned source/Cabal/changelog starter
 - `Template` `cli/Cli.hs.tpl` → `{{project.name}}-cli/src/{{project.namespace}}/Cli.hs` — Seed: created once when absent, then project owned; updates and removal preserve it
 - `Template` `cli/Spec.hs.tpl` → `{{project.name}}-cli/test/Spec.hs` — when `Eq project.tests true` — Seed: created once when absent, then project owned; updates and removal preserve it
 - `Template` `nix/haskell-cli-app.nix.tpl` → `nix/haskell-cli-app.nix` — when `Eq project.managed-package-module true` — Managed: owned and reconciled by Seihou updates
+- `Template` `nix/haskell-cli-app-disabled.nix.tpl` → `nix/haskell-cli-app.nix` — when `Eq project.managed-package-module false` — Managed: owned and reconciled by Seihou updates
 - `Template` `LICENSE.tpl` → `LICENSE` — Managed: owned and reconciled by Seihou updates
 - `Template` `LICENSE.tpl` → `{{project.name}}-core/LICENSE` — Managed: owned and reconciled by Seihou updates
 - `Template` `LICENSE.tpl` → `{{project.name}}-cli/LICENSE` — Managed: owned and reconciled by Seihou updates

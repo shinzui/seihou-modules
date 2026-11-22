@@ -12,7 +12,7 @@ tags:
 - context
 status: stable
 generated:
-  by: seihou-okf-extension/0.16.0.0
+  by: seihou-okf-extension/0.16.0.2
 version: 0.1.0
 ---
 
@@ -21,6 +21,27 @@ version: 0.1.0
 Prompt for a parent directory and folder name, create the folder, and run git-init inside it so it becomes a git repo with a matching GitHub repo under the context's git.githubOwner
 
 **Version:** 0.1.0
+
+## When to use
+
+Use this recipe to apply its module composition together.
+
+## How to use
+
+Run from the project directory. Seihou resolves the base recipe and inherited bindings where declared. Supply remaining required inputs through project configuration, prompts or `--var KEY=VALUE`.
+
+If the artifact is not installed, set `REGISTRY_GIT_URL` to the Git URL of its publishing registry and run:
+
+```bash
+seihou install "$REGISTRY_GIT_URL" --module github-repo
+```
+
+```bash
+seihou run github-repo --dry-run
+seihou run github-repo
+```
+
+Review the composed plan before applying it. The recipe's bindings configure its modules, and the CLI overrides let you choose different values for this run.
 
 ## Declaration metadata
 
