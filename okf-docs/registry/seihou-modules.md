@@ -42,6 +42,7 @@ Every artifact below is published by the `seihou-modules` registry and documente
 - [haskell-cli-app-repo](/recipes/haskell-cli-app-repo.md)
 - [github-repo](/recipes/github-repo.md)
 - [openapi-typescript-client-repo](/recipes/openapi-typescript-client-repo.md)
+- [kikan-openapi-typescript-client-repo](/recipes/kikan-openapi-typescript-client-repo.md)
 - [docs-microapp-labs](/recipes/docs-microapp-labs.md)
 
 ## Blueprints

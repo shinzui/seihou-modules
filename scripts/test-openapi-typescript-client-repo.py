@@ -18,7 +18,8 @@ def main():
         for relative in ['modules/typescript/nix-bun-flake',
                          'modules/typescript/openapi-typescript-client',
                          'modules/typescript/openapi-typescript-client-dir',
-                         'modules/git/git-init', 'recipes/openapi-typescript-client-repo']:
+                         'modules/git/git-init', 'recipes/openapi-typescript-client-repo',
+                         'recipes/kikan-openapi-typescript-client-repo']:
             source = ROOT / relative
             shutil.copytree(source, installed / source.name)
         tools = work / 'bin'
@@ -51,9 +52,9 @@ if sys.argv[1:3] == ['repo', 'create']:
             assert (result.returncode == 0) == succeeds, result.stdout + result.stderr
             return result.stdout + result.stderr
 
-        def apply(cwd, name, extra=(), succeeds=True):
+        def apply(cwd, name, extra=(), succeeds=True, recipe='openapi-typescript-client-repo'):
             cwd.mkdir(parents=True, exist_ok=True)
-            return run(['seihou', 'run', 'openapi-typescript-client-repo', '--no-save-prompted',
+            return run(['seihou', 'run', recipe, '--no-save-prompted',
                         '--var', f'project.name={name}', '--var', "project.description=Example client's $(touch should-not-exist)",
                         *extra], cwd, succeeds)
 
@@ -129,6 +130,19 @@ Path('hook-ran').write_text('yes')
         apply(work / 'failed-hook', 'failed-client', ['--var', 'git.githubOwner=example-owner',
               '--var', f'repo.postCreateScript={hook}'], False)
         assert (work / 'failed-hook/failed-client/.git').exists()
+        kikan = 'kikan-openapi-typescript-client-repo'
+        invocation = work / 'kikan'
+        apply(invocation, 'kikan-client', recipe=kikan)
+        calls = [json.loads(line) for line in (work / 'gh.jsonl').read_text().splitlines()]
+        assert calls[-1]['args'] == ['repo', 'create', 'shinzui/kikan-client',
+                                    '--private', '--source=.', '--remote=origin', '--push']
+        kikan_client = invocation / 'kikan-client'
+        assert json.loads((kikan_client / 'package.json').read_text())['private'] is True
+        assert not (kikan_client / '.github/workflows/npm-publish.yml').exists()
+        for key, value in [('git.githubOwner', 'other-owner'), ('git.githubVisibility', 'public')]:
+            apply(invocation, 'wrong-destination', ['--var', f'{key}={value}'], False, recipe=kikan)
+            assert not (invocation / 'wrong-destination').exists()
+        assert len((work / 'gh.jsonl').read_text().splitlines()) == len(calls)
         print('OpenAPI TypeScript client repo recipe passed (real Seihou/git, offline GitHub stub).')
 
 

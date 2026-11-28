@@ -123,6 +123,12 @@
     , description = Some "Create a folder, scaffold an OpenAPI TypeScript client, and push its initial commit to a matching GitHub repository under git.githubOwner"
     , tags = [ "typescript", "openapi", "client", "git", "github", "bootstrap", "context" ]
     }
+  , { name = "kikan-openapi-typescript-client-repo"
+    , version = Some "0.1.0"
+    , path = "recipes/kikan-openapi-typescript-client-repo"
+    , description = Some "Scaffold a private Kikan OpenAPI TypeScript client repository under shinzui"
+    , tags = [ "kikan", "typescript", "openapi", "client", "git", "github" ]
+    }
   , { name = "docs-microapp-labs"
     , version = Some "0.1.0"
     , path = "recipes/docs-microapp-labs"
