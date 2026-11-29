@@ -8,6 +8,7 @@ import argparse
 import importlib.util
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import tempfile
@@ -229,9 +230,12 @@ def upgrade(work):
     # An unedited lock moves to the canonical lock without any extra locking.
     assert (project / 'flake.lock').read_bytes() == (updater.FILES / 'flake.lock').read_bytes()
     locked = json.loads((project / 'flake.lock').read_text())
+    # A release may move a pin, but only to the revision its flake.nix.tpl now owns.
+    owned = set(re.findall(r'/([0-9a-f]{40})"', (updater.FILES / 'flake.nix.tpl').read_text()))
     for node, value in original_lock['nodes'].items():
         if node != 'root':
-            assert locked['nodes'][node] == value, f'Moved existing pin: {node}'
+            moved = locked['nodes'][node]
+            assert moved == value or moved['locked']['rev'] in owned, f'Moved existing pin: {node}'
     n2c = locked['nodes'][locked['nodes']['root']['inputs']['nix2container']]
     assert n2c['inputs']['nixpkgs'] == ['nixpkgs']
     assert n2c['locked']['rev'] == updater.NIX2CONTAINER_REV

@@ -4,13 +4,13 @@
   # Module-owned revisions move with module releases. All inputs stay declared
   # across feature toggles, so every project shares the shipped lock.
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/39ad350a0602fa0a58a544344e3e9187526ea45c";
+    nixpkgs.url = "github:NixOS/nixpkgs/332be32d7d0c4a8958a51915e145e99171b16107";
     flake-parts = {
-      url = "github:hercules-ci/flake-parts/024633cd702b10285db5cb19b40ad48d2399ba60";
+      url = "github:hercules-ci/flake-parts/ea2630b7470978622c7689a1ff75d2b389175399";
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
     pre-commit-hooks = {
-      url = "github:cachix/git-hooks.nix/a0e4241b51206fbcbf52fd322eb5f0cd80f153c4";
+      url = "github:cachix/git-hooks.nix/26f3f17f0d64137a569aa30ad953a59ab6662be2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     bun2nix = {

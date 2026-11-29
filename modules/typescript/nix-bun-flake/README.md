@@ -2,7 +2,7 @@
 
 > Nix flake for Bun + TypeScript projects with oxlint linting, oxfmt formatting (semicolon-free, sorted imports), a `just` task runner, optional git-hooks.nix pre-commit checks, opt-in pinned bun2nix build helpers, and pinned nix2container image support.
 
-**Version:** `0.6.1`
+**Version:** `0.7.0`
 
 ## Overview
 
@@ -15,11 +15,13 @@ oxfmt strips semicolons and sorts imports. No database or runtime services are i
 
 ## Shared toolchain and upgrades
 
-This release provides Bun **1.4.2**, TypeScript **7.0.2**, Oxlint **1.87.0**,
-Oxfmt **0.72.0**, and just **1.58.0**. Bun and just come from the pinned nixpkgs;
+This release provides Bun **1.4.4**, TypeScript **7.0.2**, Oxlint **1.95.0**,
+Oxfmt **0.80.0**, and just **1.59.0**. Bun and just come from the pinned nixpkgs;
 TypeScript and Oxc tools use fixed-hash upstream npm archives with native bindings,
 packaged by Nix. Hooks and the shell use identical packages; no global npm install
-is needed. `@types/bun` is pinned to **1.4.2** in the generated package manifest.
+is needed. `@types/bun` is pinned to **1.4.4** in the generated package manifest,
+matching the Bun the pinned nixpkgs provides (npm already has Bun 1.4.5; nixpkgs
+had not packaged it when this release was cut).
 Commit the project's `bun.lock` after `just install` to lock its dependencies.
 
 Supported systems are Apple Silicon macOS, ARM64 Linux, and x86-64 Linux, matching
@@ -537,6 +539,7 @@ records the decision.
 |------|----|--------|
 | `0.5.0` | `0.6.0` | Pins nix2container v1.1.0 with application nixpkgs follows and adds a Linux-only image example. An unedited `flake.lock` becomes the shipped lock. With other custom inputs, run `nix flake lock` after the update. Remove a hand-added `nix2container` input from `flake.nix` before updating: the merge otherwise declares it twice without a conflict marker, and Nix rejects the flake. `flake.module.nix` is preserved, existing pins stay fixed, and there are no new variables or automatic migration operations. |
 | `0.6.0` | `0.6.1` | Anchors the `nix build` ignore rules to the root, so source files named `result-*` stay tracked. An ordinary update fixes existing projects: the appended `!result` and `!result-*` override the old lines, which remain and are safe to delete. |
+| `0.6.1` | `0.7.0` | Refreshes the toolchain: nixpkgs, flake-parts and git-hooks.nix move to current revisions, bringing Bun 1.4.4 and just 1.59.0; Oxlint moves to 1.95.0 and Oxfmt to 0.80.0; `@types/bun` moves to 1.4.4. The shipped `flake.lock` changes. An ordinary `seihou update nix-bun-flake` adopts it: an unedited lock becomes the shipped lock, and with other custom inputs run `nix flake lock` afterwards. Configuration files, variables and `flake.module.nix` are unchanged, and there are no automatic migration operations. Fix any new Oxlint diagnostics or Oxfmt reformatting the newer tools report. |
 
 ## See Also
 

@@ -16,14 +16,14 @@ status: stable
 generated:
   by: seihou-okf-extension/0.16.0.2
 seihouMigrationEdges: []
-version: 0.6.1
+version: 0.7.0
 ---
 
 # nix-bun-flake
 
 Nix flake for Bun + TypeScript projects with oxlint linting, oxfmt formatting (semicolon-free, sorted imports), a just task runner, optional git-hooks.nix pre-commit checks, opt-in pinned bun2nix build helpers, and pinned nix2container image support
 
-**Version:** 0.6.1
+**Version:** 0.7.0
 
 ## When to use
 
