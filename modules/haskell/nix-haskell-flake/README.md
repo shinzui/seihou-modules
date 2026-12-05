@@ -74,7 +74,7 @@ Explicit caller package-set definitions keep higher priority and remain subject 
 retained native-input guard. This avoids a `legacyPackages` library-version label mismatch
 without relaxing compiler or native-library identity checks.
 
-Published input pins: channel `d6195ae3bb0f89ec26163dc2eba5ce9ffebb162e`, toolchain
+Published input pins: channel `61204acee837ca1237aef048367e12feb53c4009`, toolchain
 `21933607e80ec4660a28a125a6f4c0707e358caf`, Nixpkgs
 `d5dfd8e6716dde34398bc14bc87c10dece9c8c68`.
 The expanded catalog in `mori://shinzui/haskell-nix` requires explicit
@@ -422,6 +422,7 @@ that the socket path is too long.
 
 | From | To | Effect |
 |------|----|--------|
+| `0.41.0` | `0.42.0` | Pins the shared `mori://shinzui/haskell-nix` channel at `61204acee837ca1237aef048367e12feb53c4009`, adding retained runtime generation 12 (`keiro-runtime-12`): generation 11 with warp 3.4.22, http2 5.4.14, http-semantics 0.4.2, time-manager 0.5.2, network 3.2.16.0 and recv 0.1.3, which carry warp 3.4.19's security fixes. The channel is additive: earlier generations, profiles and named selections keep their identities, so consumers that stay on generation 11 or earlier only regenerate. The toolchain and Nixpkgs pins stay fixed. Adopting generation 12 is an explicit selection with matching Cabal imports. Apply the managed files with `seihou update nix-haskell-flake`. |
 | `0.40.1` | `0.41.0` | Pins the shared `mori://shinzui/haskell-nix` channel at `d6195ae3bb0f89ec26163dc2eba5ce9ffebb162e`, making Keiro 0.26.0.0 available through retained runtime generations 10 and 11. The toolchain and Nixpkgs pins stay fixed. Consumers select their runtime generation and matching Cabal imports explicitly. Apply the managed files with `seihou update nix-haskell-flake`. |
 | `0.40.0` | `0.40.1` | Generates `nix/haskell.nix` in the configured Nix formatter's layout so treefmt preserves the Seihou baseline. After `seihou update nix-haskell-flake`, remove any project-local formatter exclusion added for this file. |
 | `0.39.0` | `0.40.0` | Moves the rev-pinned `redpanda-container` input from `c2ccecf` to `2107c2856a19e586a8c65d0280bb54f221678b6f` and makes generated `nix/redpanda.nix` set `package = null`, so `redpanda-local-*` run the host's `container` CLI from PATH instead of this flake's nixpkgs `container` (1.1.0), which did not match a 1.5.0 apiserver and made `redpanda-local-up` hang on `container start`. The scripts now refuse a CLI/server version mismatch up front and bound `container start`/`network create` with a diagnosis. Toolchain, nixpkgs, `haskell-nix`, `nix2container` and `okf` pins stay fixed. No migration operations; regenerate managed files through Seihou. |

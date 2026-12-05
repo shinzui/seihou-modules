@@ -22,14 +22,14 @@ seihouMigrationEdges:
 - anchor: migration-0_2e_34_2e_0-0_2e_35_2e_0
   from: 0.34.0
   to: 0.35.0
-version: 0.41.0
+version: 0.42.0
 ---
 
 # nix-haskell-flake
 
 Nix flake for Haskell projects consuming the haskell-nix-dev base flake (prebuilt GHC/HLS/cabal), with an exact canonical lock across feature toggles, an optional managed package-module import for composed scaffolds, an unmanaged user extension point, pinned nix2container service image support, an optional module-pinned okf CLI, local services, treefmt, and pre-commit hooks
 
-**Version:** 0.41.0
+**Version:** 0.42.0
 
 ## When to use
 
