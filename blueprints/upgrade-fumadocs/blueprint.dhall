@@ -4,12 +4,12 @@ let S =
 
 in S.Blueprint::{
     , name = "upgrade-fumadocs"
-    , version = Some "0.3.0"
+    , version = Some "0.3.1"
     , description = Some "Upgrade an existing Fumadocs site to the current fumadocs and nix-bun-flake modules, preserving content, custom components, package-manager workflows, fonts, CI gates, and Seihou ownership; validates the production static site and never commits"
     , prompt = ./prompt.md as Text
     , baseModules = [] : List S.Dependency.Type
     , files =
-      [ S.Blueprint.BlueprintFile::{ src = "target-versions.json", description = Some "Tested target cohort; refresh alongside the modules, never guess versions from an old reference" }
+      [ S.Blueprint.BlueprintFile::{ src = "target-versions.json", description = Some "Tested Fumadocs cohort; refresh alongside the fumadocs module, never guess versions from an old reference. nix-bun-flake and its toolchain always track the latest published release and are not listed here" }
       , S.Blueprint.BlueprintFile::{ src = "flake.module.nix", description = Some "Unmanaged extension example retaining a pnpm/Node workflow beside the shared Bun toolchain" }
       ]
     , tags = [ "typescript", "fumadocs", "nix", "flake-parts", "migration", "docs" ]

@@ -1,6 +1,7 @@
 # Upgrade this Fumadocs site and adopt the shared flake-parts modules
 
-Upgrade the existing project in place using the tested cohort in target-versions.json.
+Upgrade the existing project in place to the tested Fumadocs cohort in target-versions.json
+and the latest published nix-bun-flake release.
 The canonical scaffold belongs to mori://shinzui/seihou-modules/templates/fumadocs
 and mori://shinzui/seihou-modules/templates/nix-bun-flake. Read the
 current installed/source module definitions and templates before changing files.
@@ -25,7 +26,14 @@ site would overwrite its package/configuration files and documentation entry pag
 Refresh or discover the current module copies. Install from the registered remote for normal
 use. For an unpublished checkout test, use an isolated external candidate cache seeded
 from the registered remote and overlaid with the reviewed module checkout. Retain remote
-origin metadata and document that publication is pending. Project-local copies record
+origin metadata and document that publication is pending.
+
+nix-bun-flake always targets its latest published release, never a recorded version.
+After refreshing the installed copies, run seihou outdated --json and require its nix-bun-flake
+entry to have "status": "up to date". Record that version in the migration report. Bun, TypeScript,
+oxlint, oxfmt and just come from that release's nix/tooling.nix,
+nix/tooling-sources.json and flake.lock. Take their versions from there; do not pin them in
+package.json or anywhere else. Project-local copies record
 project origins, which require committing those definitions; repair-origins only repairs
 machine-local remote URLs and cannot convert a project origin. Do not hand-edit identities.
 Generate a fresh composed scaffold in a temporary project using those exact module copies

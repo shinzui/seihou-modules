@@ -16,14 +16,14 @@ status: stable
 generated:
   by: seihou-okf-extension/0.16.0.2
 seihouMigrationEdges: []
-version: 0.1.4
+version: 0.1.5
 ---
 
 # relaunch-fumadocs-docs
 
 Relaunch a legacy Fumadocs documentation site: rehearsed platform upgrade, writing skills, Mori registration, SVG diagrams, a source pin and release gates, then a measured restart-or-refresh assessment with a proposed page list
 
-**Version:** 0.1.4
+**Version:** 0.1.5
 
 ## When to use
 
@@ -122,7 +122,13 @@ done
 seihou install https://github.com/shinzui/agent-seihou.git --module technical-docs
 ```
 
-Then, for each module that `blueprints/upgrade-fumadocs/files/target-versions.json` in mori://shinzui/seihou-modules lists (`fumadocs` and `nix-bun-flake`), compare its version in `~/.config/seihou/installed/<name>/module.dhall` with that file. After applying, compare the same versions in `.seihou/manifest.json`. Stop on any mismatch.
+Then check the refreshed copies.
+
+- `fumadocs`: compare its version in `~/.config/seihou/installed/fumadocs/module.dhall` with `blueprints/upgrade-fumadocs/files/target-versions.json` in mori://shinzui/seihou-modules.
+- `nix-bun-flake`: use the latest published release, never a version recorded in a file. Run `seihou outdated --json` and require its `nix-bun-flake` entry to have `"status": "up to date"`. Progress lines precede the JSON array. The installed version is then the target. Record it in the ledger.
+- Toolchain: the versions of Bun, TypeScript, oxlint, oxfmt and just come with that release, through its `nix/tooling.nix`, `nix/tooling-sources.json` and `flake.lock`. Take them from there and do not pin them anywhere else.
+
+After applying, compare the same two versions in `.seihou/manifest.json`. Stop on any mismatch, and on a `nix-bun-flake` that is not the latest release.
 
 `seihou update` refuses `fumadocs-site` applications today, because it cannot reconcile `.seihou/docs-mori-bootstrap/`. Reconfigure by reapplying the recipe with every variable, never only the changed ones.
 

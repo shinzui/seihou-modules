@@ -1,7 +1,8 @@
 # upgrade-fumadocs
 
-Upgrade an existing site to `fumadocs` 0.6.0 and `nix-bun-flake` 0.6.1 while
-preserving its content and customizations. It supports legacy manually assembled
+Upgrade an existing site to the `fumadocs` release in `files/target-versions.json`
+and the latest published `nix-bun-flake` release, which `seihou outdated` confirms,
+while preserving its content and customizations. It supports legacy manually assembled
 sites, Bun sites, and pnpm/Node sites. The empty baseline is intentional: the
 agent inventories the project before composing or adopting module output.
 
