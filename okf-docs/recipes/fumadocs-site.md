@@ -49,6 +49,6 @@ Review the composed plan before applying it. The recipe's bindings configure its
 
 ## Composes
 
-- [fumadocs](/modules/fumadocs.md) (declaring registry) (with `docs.container` = `true`, `nix.bun2nix` = `true`, `nix.package-module` = `nix/fumadocs-container.nix`)
-- `technical-docs` (not linked in this registry) from `https://github.com/shinzui/agent-seihou.git`
-- [docs-mori-bootstrap](/modules/docs-mori-bootstrap.md) (declaring registry)
+- [fumadocs](/modules/fumadocs.md) (with `docs.container` = `true`, `nix.bun2nix` = `true`, `nix.package-module` = `nix/fumadocs-container.nix`)
+- [technical-docs](mori://shinzui/agent-seihou/templates/technical-docs) (from `https://github.com/shinzui/agent-seihou.git`)
+- [docs-mori-bootstrap](/modules/docs-mori-bootstrap.md)
