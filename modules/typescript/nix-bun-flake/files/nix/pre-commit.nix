@@ -17,7 +17,9 @@
         oxfmt = {
           enable = true;
           name = "oxfmt";
-          entry = "${tooling.oxfmt}/bin/oxfmt --check";
+          # Staged files that .oxfmtrc.json ignores (generated code, for example) are passed too;
+          # when they are the only ones, oxfmt has no target and must not fail the commit.
+          entry = "${tooling.oxfmt}/bin/oxfmt --check --no-error-on-unmatched-pattern";
           files = "\\.(c|m)?(j|t)sx?$|\\.json$";
           pass_filenames = true;
         };

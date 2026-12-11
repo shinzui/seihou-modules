@@ -145,7 +145,7 @@ in  Schema.Project::{
         }
       , Schema.SeihouTemplate::{
         , name = "nix-bun-flake"
-        , version = Some "0.7.0"
+        , version = Some "0.7.1"
         , description = Some "Shared Bun/TypeScript/Oxc flake-parts environment with revision-pinned locks, optional bun2nix builds, pinned nix2container image support, and an unmanaged project extension"
         , modulePath = "modules/typescript/nix-bun-flake"
         , tags = [ "typescript", "bun", "nix", "flake-parts" ]

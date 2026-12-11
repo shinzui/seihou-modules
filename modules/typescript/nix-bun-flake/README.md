@@ -2,7 +2,7 @@
 
 > Nix flake for Bun + TypeScript projects with oxlint linting, oxfmt formatting (semicolon-free, sorted imports), a `just` task runner, optional git-hooks.nix pre-commit checks, opt-in pinned bun2nix build helpers, and pinned nix2container image support.
 
-**Version:** `0.7.0`
+**Version:** `0.7.1`
 
 ## Overview
 
@@ -113,7 +113,7 @@ before using this module release. The lock and tooling-source pins remain unchan
 | `project.name` | `text` | — | yes | `[a-z][a-z0-9-]*` | Project name (used in flake description and `package.json` name) |
 | `project.description` | `text` | — | yes | — | One-line project description |
 | `nix.bun2nix` | `bool` | `false` | yes | — | Include the pinned generator, hook and dependency-cache helper; build recipes remain project-owned |
-| `nix.pre-commit` | `bool` | `true` | yes | — | Include pre-commit-hooks (git-hooks.nix) wiring `oxlint` and `oxfmt --check` as git hooks |
+| `nix.pre-commit` | `bool` | `true` | yes | — | Include pre-commit-hooks (git-hooks.nix) wiring `oxlint` and `oxfmt --check` as git hooks; oxfmt passes when every staged file is one it ignores |
 
 Container images need no variable: the `nix2container` input is always locked and the
 image stays in unmanaged `flake.module.nix`. See [Container images](#container-images).
@@ -540,6 +540,7 @@ records the decision.
 | `0.5.0` | `0.6.0` | Pins nix2container v1.1.0 with application nixpkgs follows and adds a Linux-only image example. An unedited `flake.lock` becomes the shipped lock. With other custom inputs, run `nix flake lock` after the update. Remove a hand-added `nix2container` input from `flake.nix` before updating: the merge otherwise declares it twice without a conflict marker, and Nix rejects the flake. `flake.module.nix` is preserved, existing pins stay fixed, and there are no new variables or automatic migration operations. |
 | `0.6.0` | `0.6.1` | Anchors the `nix build` ignore rules to the root, so source files named `result-*` stay tracked. An ordinary update fixes existing projects: the appended `!result` and `!result-*` override the old lines, which remain and are safe to delete. |
 | `0.6.1` | `0.7.0` | Refreshes the toolchain: nixpkgs, flake-parts and git-hooks.nix move to current revisions, bringing Bun 1.4.4 and just 1.59.0; Oxlint moves to 1.95.0 and Oxfmt to 0.80.0; `@types/bun` moves to 1.4.4. The shipped `flake.lock` changes. An ordinary `seihou update nix-bun-flake` adopts it: an unedited lock becomes the shipped lock, and with other custom inputs run `nix flake lock` afterwards. Configuration files, variables and `flake.module.nix` are unchanged, and there are no automatic migration operations. Fix any new Oxlint diagnostics or Oxfmt reformatting the newer tools report. |
+| `0.7.0` | `0.7.1` | The `oxfmt` pre-commit hook passes `--no-error-on-unmatched-pattern`. Before, a commit whose only staged files `.oxfmtrc.json` ignores (generated code, for example) failed the hook, because oxfmt found no target and exited 2; files it does check still fail when misformatted. An ordinary `seihou update nix-bun-flake` adopts the new `nix/pre-commit.nix`; re-enter the dev shell to regenerate `.pre-commit-config.yaml`. No variables, configuration files or `flake.lock` change. |
 
 ## See Also
 

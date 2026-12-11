@@ -1,6 +1,6 @@
 # openapi-typescript-client
 
-**Version:** `0.3.0` — depends on `nix-bun-flake` 0.7.0.
+**Version:** `0.3.0` — depends on `nix-bun-flake` 0.7.1.
 
 Version 0.3.0 removes the custom schema adapter, Zod response validation, generated-code
 rewrites, response registry and duplicate generated trees. It uses standard typed Orval 8.46.0

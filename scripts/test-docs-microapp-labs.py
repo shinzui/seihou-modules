@@ -27,7 +27,7 @@ def install_closure(work):
     # The real public catalog, restricted to entries copied into this disposable registry.
     (registry / 'seihou-registry.dhall').write_text('''{ repoName = "fixture-registry", repoDescription = None Text, modules = [
 { name = "docs-microapp", path = "modules/typescript/docs-microapp", version = Some "0.1.0", description = None Text, tags = [] : List Text },
-{ name = "nix-bun-flake", path = "modules/typescript/nix-bun-flake", version = Some "0.7.0", description = None Text, tags = [] : List Text },
+{ name = "nix-bun-flake", path = "modules/typescript/nix-bun-flake", version = Some "0.7.1", description = None Text, tags = [] : List Text },
 { name = "nagare-docs-config", path = "modules/cloud/nagare-docs-config", version = Some "0.1.0", description = None Text, tags = [] : List Text } ],
 recipes = [ { name = "docs-microapp-labs", path = "recipes/docs-microapp-labs", version = Some "0.1.0", description = None Text, tags = [] : List Text } ], blueprints = [] : List { name : Text, path : Text, version : Optional Text, description : Optional Text, tags : List Text }, prompts = [] : List { name : Text, path : Text, version : Optional Text, description : Optional Text, tags : List Text } }
 ''')
